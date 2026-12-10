@@ -1,0 +1,38 @@
+# Every setting that defines the experiment lives here. The experimental
+# variables (class weighting, seed) are command-line arguments of train.py.
+
+[data]
+path = "data/dermamnist.npz"                  # 28x28 DermaMNIST from MedMNIST v2 (Zenodo record 10519652)
+md5 = "0744692d530f8e62ec473284d019b0c7"       # published checksum; loading fails if the file differs
+n_classes = 7
+class_names = [                                # order fixed by MedMNIST
+  "actinic keratoses / intraepithelial carcinoma",
+  "basal cell carcinoma",
+  "benign keratosis-like lesions",
+  "dermatofibroma",
+  "melanoma",
+  "melanocytic nevi",
+  "vascular lesions",
+]
+expected_counts = { train = 7007, val = 1003, test = 2005 }
+
+[train]
+device = "mps"                 # "mps" | "cuda" | "cpu"
+epochs = 30
+batch_size = 128
+learning_rate = 1e-3           # AdamW, cosine decay to zero
+weight_decay = 1e-4
+augment = true                 # random flips and 90-degree rotations (dermoscopy has no "up")
+select_metric = "macro_auc"    # the epoch with the best VALIDATION value is kept
+
+[eval]
+ece_bins = 15                  # equal-width confidence bins
+n_bootstrap = 1000             # resamples of the test set for confidence intervals
+bootstrap_seed = 0
+ci_level = 0.95
+
+[clinical]
+# Classes counted as "needs referral" for the binary operating point.
+# PROVISIONAL grouping (melanoma, BCC, actinic keratosis / intraepithelial carcinoma):
+# a clinical judgement that the repository owner should confirm.
+referral_classes = [0, 1, 4]
