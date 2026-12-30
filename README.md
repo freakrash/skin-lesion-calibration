@@ -113,6 +113,14 @@ python -m skinlesion.evaluate --runs-root runs --out results
 
 One run takes about 6 minutes on an Apple M4.
 
+The 15 unit tests need no dataset and no downloaded weights. They run in GitHub Actions on every push and pull request (`.github/workflows/tests.yml`, Python 3.11, CPU builds of the pinned torch and torchvision).
+
+The 15 unit tests need neither the dataset nor a GPU: they check the metrics,
+temperature scaling, referral counts, preprocessing and model shape against
+hand-computed values on synthetic arrays. They run on every push and pull
+request (`.github/workflows/tests.yml`). They do not retrain or re-evaluate
+anything, so they say nothing about the numbers in the results tables.
+
 ## Data and licence
 
 The images are not included in this repository. DermaMNIST is distributed by
